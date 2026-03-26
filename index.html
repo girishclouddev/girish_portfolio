@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Girish Jadav | Senior Full Stack Developer</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Portfolio of Girish Jadav, a Senior Full Stack Developer with 6+ years of experience specializing in Angular, React, .NET Core, and Automation.">
+    <meta name="keywords" content="Girish Jadav, Full Stack Developer, Angular, React, .NET Core, SQL Server, n8n, Automation, Web Developer, Vadodara, India">
+    <meta name="author" content="Girish Jadav">
+    
+    <!-- OpenGraph Tags -->
+    <meta property="og:title" content="Girish Jadav | Senior Full Stack Developer">
+    <meta property="og:description" content="Portfolio of Girish Jadav, a Senior Full Stack Developer with 6+ years of experience.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://girishjadavportfolio.vercel.app/">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#0a0a0a',
+                        surface: '#171717',
+                        accent: {
+                            DEFAULT: '#3b82f6',
+                            hover: '#2563eb',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #f5f5f5;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(10, 10, 10, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(38,38,38,0.4) 0%, rgba(23,23,23,0.8) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(59, 130, 246, 0.4);
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.15);
+            transform: translateY(-5px);
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        
+        /* Custom Text Gradient */
+        .gradient-text {
+            background: linear-gradient(135deg, #60a5fa, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Grid Background Pattern */
+        .bg-grid-white {
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0V0zm1 1v38h38V1H1z' fill='%23ffffff' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #262626; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3b82f6; }
+    </style>
+</head>
+<body class="antialiased selection:bg-accent selection:text-white">
+
+    <!-- Background Elements -->
+    <div class="fixed inset-0 z-[-2] bg-dark bg-grid-white"></div>
+    <canvas id="particles-canvas" class="fixed inset-0 z-[-1] w-full h-full pointer-events-none opacity-50"></canvas>
+    <div class="fixed top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-blue-600/20 blur-[120px] mix-blend-screen animate-blob z-[-1]"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-purple-600/20 blur-[120px] mix-blend-screen animate-blob z-[-1]" style="animation-delay: 2s"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass top-0 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-2 text-2xl font-bold tracking-tighter hover:text-accent transition-colors group">
+                <svg width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="group-hover:scale-110 transition-transform duration-300">
+                    <rect width="40" height="40" rx="10" fill="url(#paint0_linear)" fill-opacity="0.1"/>
+                    <rect x="0.5" y="0.5" width="39" height="39" rx="9.5" stroke="url(#paint1_linear)" stroke-opacity="0.5"/>
+                    <path d="M26.5 19.5H21V21.5H24.2C23.6 24 21.5 25.5 19 25.5C15.4 25.5 12.5 22.6 12.5 19C12.5 15.4 15.4 12.5 19 12.5C21 12.5 22.7 13.5 23.7 15L25.3 13.5C23.9 11.4 21.6 10 19 10C14 10 10 14 10 19C10 24 14 28 19 28C23.5 28 26.5 24.5 26.5 19.5Z" fill="url(#paint2_linear)"/>
+                    <circle cx="27" cy="27" r="2" fill="#3b82f6" class="animate-pulse"/>
+                    <defs>
+                        <linearGradient id="paint0_linear" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#3b82f6"/>
+                            <stop offset="1" stop-color="#8b5cf6"/>
+                        </linearGradient>
+                        <linearGradient id="paint1_linear" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#60a5fa"/>
+                            <stop offset="1" stop-color="#a855f7"/>
+                        </linearGradient>
+                        <linearGradient id="paint2_linear" x1="10" y1="10" x2="26.5" y2="28" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#60a5fa"/>
+                            <stop offset="1" stop-color="#c084fc"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                Girish<span class="text-accent">.</span>
+            </a>
+            
+            <div class="hidden md:flex space-x-8 items-center text-sm font-medium text-gray-300">
+                <a href="#about" class="hover:text-white transition-colors">About</a>
+                <a href="#experience" class="hover:text-white transition-colors">Experience</a>
+                <a href="#skills" class="hover:text-white transition-colors">Skills</a>
+                <a href="#projects" class="hover:text-white transition-colors">Projects</a>
+                <a href="#contact" class="px-5 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-accent transition-all text-white">Contact Me</a>
+            </div>
+
+            <!-- Mobile Menu Toggler -->
+            <button class="md:hidden text-gray-300 hover:text-white" id="mobile-menu-btn" aria-label="Toggle menu">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Dropdown -->
+        <div class="md:hidden hidden absolute w-full bg-dark/95 backdrop-blur-xl border-t border-white/10" id="mobile-menu">
+            <div class="flex flex-col px-6 py-4 space-y-4">
+                <a href="#about" class="text-gray-300 hover:text-white mobile-link">About</a>
+                <a href="#experience" class="text-gray-300 hover:text-white mobile-link">Experience</a>
+                <a href="#skills" class="text-gray-300 hover:text-white mobile-link">Skills</a>
+                <a href="#projects" class="text-gray-300 hover:text-white mobile-link">Projects</a>
+                <a href="#contact" class="text-accent font-medium mobile-link">Contact Me</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center relative pt-20" id="home">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col items-center text-center z-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-sm md:text-base text-gray-300 mb-8 mt-10">
+                <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                Available for new opportunities
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-black tracking-tight mb-6">
+                Hi, I'm <span class="gradient-text">Girish Jadav</span>
+            </h1>
+            
+            <p class="text-xl md:text-2xl text-gray-400 max-w-3xl mb-12 font-light leading-relaxed">
+                Senior Full Stack Developer specializing in <span class="text-white font-medium">Angular, React, & .NET Core</span>. Building scalable web experiences and automation solutions.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+                <a href="#projects" class="px-8 py-4 rounded-full bg-accent hover:bg-accent-hover text-white font-medium flex items-center justify-center gap-2 transition-all hover:scale-105 shadow-[0_0_20px_rgba(59,130,246,0.3)]">
+                    View My Work <i data-lucide="arrow-down-right" class="w-5 h-5"></i>
+                </a>
+                <div class="flex justify-center gap-4">
+                    <a href="https://github.com/girishjadav" target="_blank" class="w-14 h-14 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white flex items-center justify-center transition-all hover:scale-105 hover:border-accent" aria-label="GitHub">
+                        <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.2c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+                    </a>
+                    <a href="mailto:girishjadav1995@gmail.com" class="w-14 h-14 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white flex items-center justify-center transition-all hover:scale-105 hover:border-accent" aria-label="Email">
+                        <i data-lucide="mail"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="mb-16 reveal text-center md:text-left">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4 flex items-center justify-center md:justify-start gap-3">
+                    <i data-lucide="user-circle" class="text-accent w-10 h-10"></i> About Me
+                </h2>
+                <div class="w-20 h-1 bg-accent rounded-full mx-auto md:mx-0"></div>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-12 items-start">
+                <div class="w-full lg:w-3/5 reveal">
+                    <p class="text-gray-400 text-lg leading-relaxed mb-6">
+                        I am a Full Stack Developer with over <span class="text-white font-medium">6 years of experience</span> delivering production-grade applications. Currently working at RangSoft, I specialize in end-to-end development, deployment, and maintaining scalable systems.
+                    </p>
+                    <p class="text-gray-400 text-lg leading-relaxed mb-8">
+                        My expertise spans across modern frontend frameworks, robust backends, and cloud automation to optimize business workflows. I am passionate about creating clean, maintainable code and solving complex problems with high-quality software solutions.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="glass-card p-5 rounded-2xl flex items-center gap-4">
+                            <i data-lucide="map-pin" class="text-accent w-8 h-8"></i>
+                            <div>
+                                <p class="text-sm text-gray-500">Location</p>
+                                <p class="font-medium">Vadodara, India</p>
+                            </div>
+                        </div>
+                        <div class="glass-card p-5 rounded-2xl flex items-center gap-4">
+                            <i data-lucide="phone" class="text-accent w-8 h-8"></i>
+                            <div>
+                                <p class="text-sm text-gray-500">Phone</p>
+                                <p class="font-medium">8320358612</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="w-full lg:w-2/5 reveal delay-100">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="glass-card p-8 rounded-2xl flex flex-col items-center justify-center text-center">
+                            <h3 class="text-4xl font-bold gradient-text mb-2">6+</h3>
+                            <p class="text-gray-400 text-sm">Years Experience</p>
+                        </div>
+                        <div class="glass-card p-8 rounded-2xl flex flex-col items-center justify-center text-center">
+                            <h3 class="text-4xl font-bold gradient-text mb-2">10+</h3>
+                            <p class="text-gray-400 text-sm">React Websites</p>
+                        </div>
+                        <div class="glass-card p-8 rounded-2xl flex flex-col items-center justify-center text-center col-span-2">
+                            <i data-lucide="zap" class="w-8 h-8 text-yellow-400 mb-3"></i>
+                            <h4 class="text-lg font-bold text-white mb-1">Automation Expert</h4>
+                            <p class="text-gray-400 text-sm">Azure WebJobs, n8n, Google Apps Script, GTM & SEO</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-24 relative bg-black/30">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="mb-16 reveal text-center">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4 flex items-center justify-center gap-3">
+                    <i data-lucide="briefcase" class="text-accent w-10 h-10"></i> Experience
+                </h2>
+                <div class="w-20 h-1 bg-accent rounded-full mx-auto"></div>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="relative pl-8 md:pl-0">
+                    <!-- Timeline Line -->
+                    <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-white/10 -translate-x-1/2"></div>
+                    <div class="md:hidden absolute left-0 top-0 bottom-0 w-px bg-white/10 ml-4"></div>
+
+                    <!-- Experience Item -->
+                    <div class="relative mb-12 flex flex-col md:flex-row items-center justify-between w-full reveal">
+                        <!-- Marker -->
+                        <div class="absolute left-[-2rem] md:left-1/2 md:-translate-x-1/2 w-4 h-4 rounded-full bg-accent ring-8 ring-dark z-10"></div>
+                        
+                        <div class="md:w-[45%] w-full mb-4 md:mb-0 md:text-right">
+                            <h3 class="text-2xl font-bold text-white mb-1">Full Stack Developer</h3>
+                            <a href="https://web.rangsoft.com/" target="_blank" class="text-accent hover:underline text-lg inline-flex items-center md:flex-row-reverse gap-1">
+                                RangSoft <i data-lucide="external-link" class="w-4 h-4"></i>
+                            </a>
+                            <p class="text-gray-500 mt-2">Present</p>
+                        </div>
+                        
+                        <div class="md:w-[45%] w-full glass-card p-6 rounded-2xl">
+                            <p class="text-gray-300 mb-4 leading-relaxed">
+                                Spearheading end-to-end development of dynamic and responsive web applications.
+                            </p>
+                            <ul class="space-y-2 text-sm text-gray-400">
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check-circle-2" class="w-5 h-5 text-accent shrink-0 mt-0.5"></i>
+                                    <span>Developed large-scale Angular & .NET Core applications.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check-circle-2" class="w-5 h-5 text-accent shrink-0 mt-0.5"></i>
+                                    <span>Maintained & scaled Govirtual App, Health Office, and RangSoft platforms.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check-circle-2" class="w-5 h-5 text-accent shrink-0 mt-0.5"></i>
+                                    <span>Automated backend workflows using Azure WebJobs and n8n.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto mt-20">
+                <h3 class="text-2xl font-bold mb-8 text-center reveal">Education</h3>
+                <div class="grid gap-6 md:grid-cols-2">
+                    <div class="glass-card p-6 rounded-2xl flex items-center gap-4 reveal">
+                        <div class="w-14 h-14 rounded-full bg-blue-500/10 flex items-center justify-center text-accent shrink-0">
+                            <i data-lucide="graduation-cap"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-bold text-lg">B.E. Computer Engineering</h4>
+                            <p class="text-gray-400">Graduated 2018</p>
+                        </div>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl flex items-center gap-4 reveal delay-100">
+                        <div class="w-14 h-14 rounded-full bg-blue-500/10 flex items-center justify-center text-accent shrink-0">
+                            <i data-lucide="book-open"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-bold text-lg">Diploma Computer Engineering</h4>
+                            <p class="text-gray-400">Graduated 2015</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="mb-16 reveal text-center">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4 flex items-center justify-center gap-3">
+                    <i data-lucide="code-2" class="text-accent w-10 h-10"></i> Technical Skills
+                </h2>
+                <div class="w-20 h-1 bg-accent rounded-full mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Frontend -->
+                <div class="glass-card p-6 rounded-2xl reveal">
+                    <div class="w-12 h-12 rounded-lg bg-blue-500/10 flex items-center justify-center text-accent mb-6">
+                        <i data-lucide="layout" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Frontend</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 text-sm bg-white/5 border border-white/10 rounded-lg text-gray-300 hover:border-accent transition-colors">React</span>
+                        <span class="px-3 py-1 text-sm bg-white/5 border border-white/10 rounded-lg text-gray-300 hover:border-accent transition-colors">Angular</span>
+                        <span class="px-3 py-1 text-sm bg-white/5 border border-white/10 rounded-lg text-gray-300 hover:border-accent transition-colors">TypeScript</span>
+                        <span class="px-3 py-1 text-sm bg-white/5 border border-white/10 rounded-lg text-gray-300 hover:border-accent transition-colors">JavaScript</span>
+                        <span class="px-3 py-1 text-sm bg-white/5 border border-white/10 rounded-lg text-gray-300 hover:border-accent transition-colors">HTML/CSS</span>
+                    </div>
+                </div>
+
+                <!-- Backend & DB -->
+                <div class="glass-card p-6 rounded-2xl reveal delay-100">
+                    <div class="w-12 h-12 rounded-lg bg-green-500/10 flex items-center justify-center text-green-500 mb-6">
+                        <i data-lucide="server" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Backend & DB</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 text-sm bg-white/5 border border-white/10 rounded-lg text-gray-300 hover:border-accent transition-colors">.NET Core</span>
+                        <span class="px-3 py-1 text-sm bg-white/5 border border-white/10 rounded-lg text-gray-300 hover:border-accent transition-colors">REST APIs</span>
+                        <span class="px-3 py-1 text-sm bg-white/5 border border-white/10 rounded-lg text-gray-300 hover:border-accent transition-colors">SQL Server</span>
+                    </div>
+                </div>
+
+                <!-- Automation & Cloud -->
+                <div class="glass-card p-6 rounded-2xl reveal delay-200">
+                    <div class="w-12 h-12 rounded-lg bg-purple-500/10 flex items-center justify-center text-purple-500 mb-6">
+                        <i data-lucide="cloud" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Cloud & Automation</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 text-sm bg-white/5 border border-white/10 rounded-lg text-gray-300 hover:border-accent transition-colors">n8n</span>
+                        <span class="px-3 py-1 text-sm bg-white/5 border border-white/10 rounded-lg text-gray-300 hover:border-accent transition-colors">Azure WebJobs</span>
+                        <span class="px-3 py-1 text-sm bg-white/5 border border-white/10 rounded-lg text-gray-300 hover:border-accent transition-colors">Google Apps Script</span>
+                        <span class="px-3 py-1 text-sm bg-white/5 border border-white/10 rounded-lg text-gray-300 hover:border-accent transition-colors">GTM & SEO</span>
+                        <span class="px-3 py-1 text-sm bg-white/5 border border-white/10 rounded-lg text-gray-300 hover:border-accent transition-colors">SSL Alerts</span>
+                    </div>
+                </div>
+
+                <!-- Hosting & Tools -->
+                <div class="glass-card p-6 rounded-2xl reveal delay-300">
+                    <div class="w-12 h-12 rounded-lg bg-yellow-500/10 flex items-center justify-center text-yellow-500 mb-6">
+                        <i data-lucide="wrench" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Hosting & Tools</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 text-sm bg-white/5 border border-white/10 rounded-lg text-gray-300 hover:border-accent transition-colors">SiteGround</span>
+                        <span class="px-3 py-1 text-sm bg-white/5 border border-white/10 rounded-lg text-gray-300 hover:border-accent transition-colors">GoDaddy VMs</span>
+                        <span class="px-3 py-1 text-sm bg-white/5 border border-white/10 rounded-lg text-gray-300 hover:border-accent transition-colors">Photoshop</span>
+                        <span class="px-3 py-1 text-sm bg-white/5 border border-white/10 rounded-lg text-gray-300 hover:border-accent transition-colors">Premiere Pro</span>
+                        <span class="px-3 py-1 text-sm bg-white/5 border border-white/10 rounded-lg text-gray-300 hover:border-accent transition-colors">Canva</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 relative bg-black/30">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="mb-16 reveal text-center">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4 flex items-center justify-center gap-3">
+                    <i data-lucide="folder-git-2" class="text-accent w-10 h-10"></i> Featured Projects
+                </h2>
+                <div class="w-20 h-1 bg-accent rounded-full mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Project 1 -->
+                <a href="https://app.govirtualnow.in/" target="_blank" class="group block reveal">
+                    <div class="glass-card rounded-2xl p-8 h-full relative overflow-hidden flex flex-col justify-between group-hover:bg-white/[0.03]">
+                        <!-- Glow effect -->
+                        <div class="absolute -top-24 -right-24 w-48 h-48 bg-blue-500/20 rounded-full blur-3xl group-hover:bg-blue-500/40 transition-all duration-500"></div>
+                        
+                        <div>
+                            <div class="flex justify-between items-start mb-6">
+                                <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center text-white">
+                                    <i data-lucide="monitor" class="w-6 h-6"></i>
+                                </div>
+                                <i data-lucide="arrow-up-right" class="w-6 h-6 text-gray-500 group-hover:text-white transition-colors"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white mb-3">Govirtual App</h3>
+                            <p class="text-gray-400 mb-6 line-clamp-2">A comprehensive virtual management application focused on delivering scalable backend responses and intuitive user interfaces.</p>
+                        </div>
+                        <div class="flex gap-2 mt-auto">
+                            <span class="text-xs font-medium px-2 py-1 bg-blue-500/20 text-blue-400 rounded">Angular</span>
+                            <span class="text-xs font-medium px-2 py-1 bg-purple-500/20 text-purple-400 rounded">.NET Core</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Project 2 -->
+                <a href="https://web.healthofficemd.com/" target="_blank" class="group block reveal delay-100">
+                    <div class="glass-card rounded-2xl p-8 h-full relative overflow-hidden flex flex-col justify-between group-hover:bg-white/[0.03]">
+                        <div class="absolute -top-24 -right-24 w-48 h-48 bg-green-500/20 rounded-full blur-3xl group-hover:bg-green-500/40 transition-all duration-500"></div>
+                        
+                        <div>
+                            <div class="flex justify-between items-start mb-6">
+                                <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center text-white">
+                                    <i data-lucide="activity" class="w-6 h-6"></i>
+                                </div>
+                                <i data-lucide="arrow-up-right" class="w-6 h-6 text-gray-500 group-hover:text-white transition-colors"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white mb-3">Health Office MD</h3>
+                            <p class="text-gray-400 mb-6 line-clamp-2">A modern healthcare web application streamlining medical office operations and patient administration.</p>
+                        </div>
+                        <div class="flex gap-2 mt-auto">
+                            <span class="text-xs font-medium px-2 py-1 bg-blue-500/20 text-blue-400 rounded">Web App</span>
+                            <span class="text-xs font-medium px-2 py-1 bg-gray-500/20 text-gray-300 rounded">Responsive</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Project 3 -->
+                <a href="https://web.rangsoft.com/" target="_blank" class="group block reveal">
+                    <div class="glass-card rounded-2xl p-8 h-full relative overflow-hidden flex flex-col justify-between group-hover:bg-white/[0.03]">
+                        <div class="absolute -top-24 -right-24 w-48 h-48 bg-purple-500/20 rounded-full blur-3xl group-hover:bg-purple-500/40 transition-all duration-500"></div>
+                        
+                        <div>
+                            <div class="flex justify-between items-start mb-6">
+                                <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center text-white">
+                                    <i data-lucide="building" class="w-6 h-6"></i>
+                                </div>
+                                <i data-lucide="arrow-up-right" class="w-6 h-6 text-gray-500 group-hover:text-white transition-colors"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white mb-3">RangSoft Website</h3>
+                            <p class="text-gray-400 mb-6 line-clamp-2">The official corporate website for RangSoft, showcasing company services, products, and technical expertise.</p>
+                        </div>
+                        <div class="flex gap-2 mt-auto">
+                            <span class="text-xs font-medium px-2 py-1 bg-yellow-500/20 text-yellow-500 rounded">Full-Stack</span>
+                            <span class="text-xs font-medium px-2 py-1 bg-green-500/20 text-green-400 rounded">SEO</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Project 4 (Portfolio) -->
+                <a href="https://girishjadavportfolio.vercel.app/" target="_blank" class="group block reveal delay-100">
+                    <div class="glass-card rounded-2xl p-8 h-full relative overflow-hidden flex flex-col justify-between group-hover:bg-white/[0.03]">
+                        <div class="absolute -top-24 -right-24 w-48 h-48 bg-pink-500/20 rounded-full blur-3xl group-hover:bg-pink-500/40 transition-all duration-500"></div>
+                        
+                        <div>
+                            <div class="flex justify-between items-start mb-6">
+                                <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center text-white">
+                                    <i data-lucide="sparkles" class="w-6 h-6"></i>
+                                </div>
+                                <i data-lucide="arrow-up-right" class="w-6 h-6 text-gray-500 group-hover:text-white transition-colors"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white mb-3">Personal Portfolio</h3>
+                            <p class="text-gray-400 mb-6 line-clamp-2">A high-end, responsive personal portfolio demonstrating modern UI UX and performant web technologies.</p>
+                        </div>
+                        <div class="flex gap-2 mt-auto">
+                            <span class="text-xs font-medium px-2 py-1 bg-cyan-500/20 text-cyan-400 rounded">React</span>
+                            <span class="text-xs font-medium px-2 py-1 bg-pink-500/20 text-pink-400 rounded">Tailwind</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="contact" class="py-20 border-t border-white/10 relative overflow-hidden bg-black/50">
+        <!-- Glow effect bottom -->
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-3/4 h-32 bg-accent/20 blur-[100px] rounded-full pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 text-center reveal">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6">Let's build something <span class="gradient-text">amazing</span></h2>
+            <p class="text-gray-400 text-lg mb-10 max-w-2xl mx-auto">Open to full-time roles and remote consulting opportunities. Let's discuss how my skills can help scale your business.</p>
+            
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 mb-16">
+                <a href="mailto:girishjadav1995@gmail.com" class="px-8 py-4 rounded-full bg-accent hover:bg-accent-hover text-white font-medium flex items-center justify-center gap-2 transition-all hover:scale-105 shadow-[0_0_20px_rgba(59,130,246,0.2)] w-full sm:w-auto">
+                    <i data-lucide="mail" class="w-5 h-5"></i> girishjadav1995@gmail.com
+                </a>
+                <a href="tel:8320358612" class="px-8 py-4 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white font-medium flex items-center justify-center gap-2 transition-all hover:scale-105 w-full sm:w-auto">
+                    <i data-lucide="phone" class="w-5 h-5"></i> +91 8320358612
+                </a>
+            </div>
+            
+            <div class="flex justify-center gap-6 mb-12">
+                <a href="https://github.com/girishjadav" target="_blank" class="text-gray-400 hover:text-white transition-colors hover:-translate-y-1 transform duration-300">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.2c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+                    <span class="sr-only">GitHub</span>
+                </a>
+                <a href="https://github.com/girishclouddev" target="_blank" class="text-gray-400 hover:text-white transition-colors hover:-translate-y-1 transform duration-300">
+                    <i data-lucide="cloud" class="w-8 h-8"></i>
+                    <span class="sr-only">Secondary GitHub</span>
+                </a>
+                <a href="https://girishjadavportfolio.vercel.app/" target="_blank" class="text-gray-400 hover:text-accent transition-colors hover:-translate-y-1 transform duration-300">
+                    <i data-lucide="globe" class="w-8 h-8"></i>
+                    <span class="sr-only">Portfolio</span>
+                </a>
+            </div>
+            
+            <p class="text-gray-600 text-sm">
+                &copy; <span id="year"></span> Girish Jadav. Built with HTML, Tailwind & Vanilla JS.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Init Lucide Icons
+        lucide.createIcons();
+
+        // Update year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Sticky Navbar styling on scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('bg-dark/80', 'backdrop-blur-md', 'shadow-lg');
+            } else {
+                navbar.classList.remove('bg-dark/80', 'backdrop-blur-md', 'shadow-lg');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        
+        let menuOpen = false;
+
+        function toggleMenu() {
+            menuOpen = !menuOpen;
+            if (menuOpen) {
+                mobileMenu.classList.remove('hidden');
+                menuBtn.innerHTML = '<i data-lucide="x"></i>';
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuBtn.innerHTML = '<i data-lucide="menu"></i>';
+            }
+            lucide.createIcons();
+        }
+
+        menuBtn.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', () => {
+            if(menuOpen) toggleMenu();
+        }));
+
+        // Intersection Observer for Scroll Animations
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+        
+        const revealObserver = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    return;
+                }
+                entry.target.classList.add('active');
+                observer.unobserve(entry.target);
+            });
+        }, revealOptions);
+        
+        revealElements.forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        // Particles Animation logic
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height, particles;
+        const particleColors = ['rgba(59, 130, 246, 0.8)', 'rgba(139, 92, 246, 0.8)', 'rgba(236, 72, 153, 0.8)', 'rgba(6, 182, 212, 0.8)', 'rgba(16, 185, 129, 0.8)'];
+
+        function initParticles() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            particles = [];
+            const particleCount = Math.floor(width * height / 15000);
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.6;
+                this.vy = (Math.random() - 0.5) * 0.6;
+                this.radius = Math.random() * 2 + 1;
+                this.color = particleColors[Math.floor(Math.random() * particleColors.length)];
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > width) this.vx = -this.vx;
+                if (this.y < 0 || this.y > height) this.vy = -this.vy;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, width, height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 120) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(255, 255, 255, ${0.15 - dist/800})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animateParticles);
+        }
+
+        window.addEventListener('resize', initParticles);
+        initParticles();
+        animateParticles();
+    </script>
+</body>
+</html>
